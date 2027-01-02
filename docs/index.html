@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,25 +26,27 @@ h1 span{font-size:.47em;font-weight:450;letter-spacing:-.03em;color:var(--sub);w
 .meta{text-align:right;white-space:nowrap}
 h2{font-size:clamp(22px,3.2vw,32px);letter-spacing:-.035em;font-weight:530}
 .cinema{background:var(--surface);border:1px solid var(--line)}
-.cinema>img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0f110e}
-.film-label{display:flex;justify-content:space-between;align-items:baseline;padding:13px 16px;color:var(--sub);gap:10px;font-size:13px}
+.cinema>img,video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0f110e}
+.film-label{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:6px 16px;color:var(--sub);gap:10px;font-size:13px}
 .film-label strong{color:var(--paper);font-weight:560}
-.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin:38px 0 16px}
+.section-header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;margin:38px 0 16px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
 figure{margin:0;min-width:0}
-figure a{display:block;overflow:hidden;background:#10110e}
+figure a{display:block;cursor:zoom-in;overflow:hidden;background:#10110e}
 figure img{width:100%;height:auto;display:block;aspect-ratio:8/5;object-fit:contain;background:#10110e}
 .field figure img{aspect-ratio:16/9}
 figure a:hover img{filter:brightness(1.055)}
 figcaption{display:block;margin:9px 0 0}
 figcaption strong{font-size:15px;font-weight:570}
 figcaption span{display:block;color:var(--sub);font-size:14px}
-footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;gap:24px;justify-content:space-between;color:var(--sub);font-size:13px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;gap:24px;justify-content:space-between;color:var(--sub);font-size:13px}
 footer p{max-width:680px}
-footer nav{display:flex;align-items:flex-start;gap:18px;white-space:nowrap}
+
 a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:650px){header{display:block}.meta{text-align:left;margin-top:12px}.gallery{grid-template-columns:1fr;gap:22px}.section-header{margin-top:30px}.section-header .meta{margin:0;text-align:right}.film-label{flex-wrap:wrap}footer{display:block}footer nav{margin-top:12px}}
+a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.film-label a,footer a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 1.1rem;align-items:center}
+@media(max-width:650px){header{display:block}.meta{text-align:left;margin-top:12px}.gallery{grid-template-columns:1fr;gap:22px}.section-header{margin-top:30px}.section-header .meta{margin:0;text-align:right}footer{display:block}footer nav{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -52,17 +54,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <main>
 <header>
 <div><div class="kicker">Blender visual study</div><h1>Panzer IV <span>Ausf. G</span></h1>
-<p class="lede">Field &amp; interior study. An early-1943 visual interpretation with sand-and-olive paint, weathered surfaces, and a layered crew compartment.</p></div>
+<p class="lede">From the last sun on the field to the light coming in through a side hatch. This is my interpretation of an early 1943 Panzer IV in sand and olive paint.</p></div>
 <div class="meta">December 2026<br>3D artwork · mortal414</div>
 </header>
-<section aria-labelledby="film-heading">
+<section id="film" aria-labelledby="film-heading">
 <div class="cinema">
 <!-- TOUR_SLOT_START -->
-<video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Panzer IV field and interior studio tour">
+<video controls playsinline preload="none" width="1920" height="1080" poster="media/poster.jpg" aria-label="Panzer IV field and interior studio tour">
 <source src="media/tour.mp4" type="video/mp4">
 Your browser does not support embedded video. <a href="media/tour.mp4">Open the studio tour.</a>
 </video>
-<div class="film-label"><strong id="film-heading">Field &amp; Interior · Studio film</strong><a href="media/tour.mp4">Open video</a></div>
+<div class="film-label"><strong id="film-heading">Studio tour · 32.5 s · Silent</strong><a href="media/tour.mp4">Open MP4</a></div>
 <!-- TOUR_SLOT_END -->
 </div>
 </section>
@@ -70,7 +72,7 @@ Your browser does not support embedded video. <a href="media/tour.mp4">Open the 
 <div class="section-header"><h2 id="field-heading">In the field</h2><span class="meta">01 / Atmosphere</span></div>
 <div class="gallery field">
 <figure><a href="media/poster.jpg"><img src="media/poster.jpg" alt="Front-left view in late sunlight with a dusty sand-and-olive finish." width="1920" height="1080" loading="lazy"></a><figcaption><strong>Last light</strong><span>Warm sunlight and accumulated dust bring the paintwork into focus.</span></figcaption></figure>
-<figure><a href="media/overcast.jpg"><img src="media/overcast.jpg" alt="The artwork from the opposite front corner on a cloudy day." width="1920" height="1080" loading="lazy"></a><figcaption><strong>Overcast</strong><span>Diffuse light reveals the stance, silhouette and surface detail.</span></figcaption></figure>
+<figure><a href="media/overcast.jpg"><img src="media/overcast.jpg" alt="Panzer IV from the other front corner under gray clouds, with the red 524 marking visible." width="1920" height="1080" loading="lazy"></a><figcaption><strong>Overcast</strong><span>Without the sunset behind it, the green in the camouflage is easier to pick out.</span></figcaption></figure>
 </div>
 </section>
 <section aria-labelledby="studio-heading">
@@ -81,17 +83,22 @@ Your browser does not support embedded video. <a href="media/tour.mp4">Open the 
 </div>
 </section>
 <section aria-labelledby="crew-heading">
-<div class="section-header"><h2 id="crew-heading">Inside the artwork</h2><span class="meta">03 / Interior</span></div>
+<div class="section-header"><h2 id="crew-heading">Through the hatch</h2><span class="meta">03 / Interior</span></div>
 <div class="gallery">
-<figure><a href="media/hatch.jpg"><img src="media/hatch.jpg" alt="A view through the open side hatch into pale painted surfaces." width="1920" height="1200" loading="lazy"></a><figcaption><strong>Through the hatch</strong><span>Weathered exterior meets the lighter interior finish.</span></figcaption></figure>
-<figure><a href="media/crew.jpg"><img src="media/crew.jpg" alt="Interior artwork with dark textiles, blue-gray surfaces and ivory-colored walls." width="1920" height="1215" loading="lazy"></a><figcaption><strong>Across the compartment</strong><span>A layered composition of seats, fabrics and painted surfaces.</span></figcaption></figure>
+<figure><a href="media/hatch.jpg"><img src="media/hatch.jpg" alt="A view through the open side hatch into pale painted surfaces." width="1920" height="1200" loading="lazy"></a><figcaption><strong>At the opening</strong><span>Weathered exterior meets the lighter interior finish.</span></figcaption></figure>
+<figure><a href="media/crew.jpg"><img src="media/crew.jpg" alt="Interior artwork with dark textiles, blue-gray surfaces and ivory-colored walls." width="1920" height="1215" loading="lazy"></a><figcaption><strong>Across the compartment</strong><span>Brown straps wrap around the white rails, with the blue-gray floor just visible below.</span></figcaption></figure>
 <figure><a href="media/upholstery.jpg"><img src="media/upholstery.jpg" alt="Close view of a worn dark upholstered seat and its surrounding surfaces." width="1920" height="1214" loading="lazy"></a><figcaption><strong>Seat detail</strong><span>Scuffs, stitched edges and softened material contrasts.</span></figcaption></figure>
-<figure><a href="media/cabin-light.jpg"><img src="media/cabin-light.jpg" alt="Light entering the interior through the upper opening." width="1920" height="1214" loading="lazy"></a><figcaption><strong>Looking out</strong><span>Quiet light across the worn, pale interior surfaces.</span></figcaption></figure>
+<figure><a href="media/cabin-light.jpg"><img src="media/cabin-light.jpg" alt="Light entering the interior through the upper opening." width="1920" height="1214" loading="lazy"></a><figcaption><strong>Looking out</strong><span>A strip of sky is still visible from the seat.</span></figcaption></figure>
 </div>
 </section>
 <footer>
 <p>Independent historical Blender visual artwork by mortal414. Some interior fittings, colors and wear are artistic interpretations.</p>
-<nav aria-label="Other work"><a href="https://mortal414.github.io/tiger-i-field-study/">Tiger I study</a><a href="https://github.com/mortal414">GitHub</a></nav>
+<nav aria-label="Other work">
+  <a href="https://mortal414.github.io/tiger-i-field-study/">Tiger I study</a>
+  <a href="https://github.com/mortal414/panzer-iv-field-study">Repository</a>
+  <a href="https://github.com/mortal414/mortal414/blob/main/3d-studies.md">3D Studies</a>
+  <a href="https://github.com/mortal414">Profile</a>
+</nav>
 </footer>
 </main>
 </body>
